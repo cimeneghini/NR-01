@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "companies": {
+      "title": "Company",
+      "description": "A company registered in the system",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "industry": { "type": "string" },
+        "employeeCount": { "type": "number" },
+        "adminEmail": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "adminEmail"]
+    },
+    "employees": {
+      "title": "Employee",
+      "description": "An employee belonging to a company",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "department": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "required": ["companyId", "name", "email"]
+    },
+    "assessments": {
+      "title": "Assessment Result",
+      "description": "Result of a psychosocial risk assessment",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "type": { "type": "string", "enum": ["burnout", "hse-it", "leadership", "inventory"] },
+        "scores": { "type": "object" },
+        "overallRisk": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "companyId", "type", "overallRisk"]
+    },
+    "actionPlans": {
+      "title": "Action Plan",
+      "description": "Suggested actions and resources for risk mitigation",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] },
+        "suggestedActions": { "type": "array", "items": { "type": "string" } },
+        "resources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "title"]
+    }
+  },
+  "firestore": {
+    "/companies/{companyId}": { "schema": "companies", "description": "Company document" },
+    "/companies/{companyId}/employees/{employeeId}": { "schema": "employees", "description": "Employee document" },
+    "/companies/{companyId}/assessments/{assessmentId}": { "schema": "assessments", "description": "Assessment result document" },
+    "/companies/{companyId}/actionPlans/{planId}": { "schema": "actionPlans", "description": "Action plan document" }
+  }
+}
